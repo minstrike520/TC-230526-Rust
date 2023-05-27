@@ -93,13 +93,15 @@ pub mod game {
 
     pub mod character {
         //use crate::game::skills;
-        use crate::game;
-        use game::flow::ActionValue;
-
-        use super::{effects::EffectManager, positioning::LocationManager, skills::SkillManager};
+        use crate::game::{
+            flow::ActionValue,
+            positioning::LocationManager,
+            effects::EffectManager,
+            skills::SkillManager
+        };
         #[derive(Debug)]
         pub struct Sprite {
-            location: game::positioning::LocationManager,
+            location: LocationManager,
         }
         impl Default for Sprite {
             fn default() -> Self {
@@ -139,10 +141,10 @@ pub mod game {
         #[derive(Debug)]
         pub struct Character {
             pub id: String,
-            pub effects: game::effects::EffectManager,
+            pub effects: EffectManager,
             pub sprite: Sprite,
             pub inborn: CharacterInborn,
-            pub skills: game::skills::SkillManager,
+            pub skills: SkillManager,
             pub hp: Health,
             pub mp: Mana,
             pub action_value: ActionValue,
@@ -191,12 +193,47 @@ pub mod game {
 
     }
 
+    pub mod turn {
+        use crate::game::{
+            character::CharacterManager,
+            positioning::Map,
+            flow::Runtime,
+        };
+        use core::mem;
+
+        pub struct TurnUnit {
+            now_index: i32,
+            characters: CharacterManager,
+            map: Map,
+        }
+        impl TurnUnit {
+            pub fn new(
+                now_index: i32,
+                characters: CharacterManager,
+                map: Map
+            ) -> TurnUnit {
+                TurnUnit { now_index, characters, map }
+            }
+            pub fn execute(&mut self) {
+                
+            }
+            pub fn give_back(&mut self, runtime: &mut Runtime ) {
+                mem::swap(&mut self.characters,&mut runtime.characters);
+            }
+        }
+    }
+
+
     pub mod flow {
-        use crate::game;
+        use crate::game::{
+            character::{
+                Character,
+                CharacterManager,
+            },
+            positioning::Map,
+            turn::TurnUnit,
+        };
         use std::mem;
-        use game::character::Character;
-        use crate::game::character::CharacterManager;
-        use super::positioning::Map;
         pub struct TurnCounter {
             pub count: i32,
         }
@@ -223,26 +260,6 @@ pub mod game {
             }
             pub fn proceed (&mut self, owner_spd: &i32) {
                 self.value -= owner_spd;
-            }
-        }
-        struct TurnUnit {
-            now_index: i32,
-            characters: CharacterManager,
-            map: Map,
-        }
-        impl TurnUnit {
-            fn new(
-                now_index: i32,
-                characters: CharacterManager,
-                map: Map
-            ) -> TurnUnit {
-                TurnUnit { now_index, characters, map }
-            }
-            fn execute(&mut self) {
-                
-            }
-            fn give_back(&mut self, runtime: &mut Runtime ) {
-                mem::swap(&mut self.characters,&mut runtime.characters);
             }
         }
         pub struct Runtime {
