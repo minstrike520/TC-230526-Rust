@@ -1,5 +1,6 @@
 pub mod game {
     pub mod skills {
+        #[derive(Debug)]
         pub struct SkillManager(Vec<String>);
         impl Default for SkillManager {
             fn default() -> Self {
@@ -40,7 +41,7 @@ pub mod game {
                 Map()
             }
         }
-
+        #[derive(Debug)]
         pub struct Point {
             x: i32,
             y: i32,
@@ -61,7 +62,7 @@ pub mod game {
                 Point::new(12, 12)
             }
         }
-
+        #[derive(Debug)]
         pub struct LocationManager(Point);
         impl Default for LocationManager {
             fn default() -> Self {
@@ -80,6 +81,7 @@ pub mod game {
             pub remain_turn: i32,
             pub effect_type: Effect,
         }
+        #[derive(Debug)]
         pub struct EffectManager(Vec<EffectStatus>);
         impl Default for EffectManager {
             fn default() -> Self {
@@ -95,6 +97,7 @@ pub mod game {
         use game::flow::ActionValue;
 
         use super::{effects::EffectManager, positioning::LocationManager, skills::SkillManager};
+        #[derive(Debug)]
         pub struct Sprite {
             location: game::positioning::LocationManager,
         }
@@ -103,6 +106,7 @@ pub mod game {
                 Sprite { location: LocationManager::default() }
             }
         }
+        #[derive(Debug)]
         pub struct CharacterInborn {
             pub atk: i32,
             pub def: i32,
@@ -113,7 +117,7 @@ pub mod game {
                 CharacterInborn { atk: 100, def: 100, spd: 100 }
             }
         }
-
+        #[derive(Debug)]
         pub struct Health(i32);
         impl Health {
             pub fn regen_percent(&mut self, percent: i32) {
@@ -125,13 +129,14 @@ pub mod game {
                 Health(1000)
             }
         }
+        #[derive(Debug)]
         pub struct Mana(i32);
         impl Default for Mana {
             fn default() -> Self {
                 Mana(100)
             }
         }
-
+        #[derive(Debug)]
         pub struct Character {
             pub id: String,
             pub effects: game::effects::EffectManager,
@@ -174,6 +179,7 @@ pub mod game {
                 self.count += 1;
             }
         }
+        #[derive(Debug)]
         pub struct ActionValue {
             pub value: i32,
         }
@@ -192,7 +198,7 @@ pub mod game {
         }
         
         pub struct CharacterManager {
-            content: Vec<Character>,
+            pub content: Vec<Character>,
         }
         impl Default for CharacterManager {
             fn default() -> Self {
@@ -303,7 +309,7 @@ fn test_2 () {
     let mut r: Runtime = Runtime::init();
     r.char_append(Runtime::char_default());
     r.runtime_start();
-    println!("{:?}", r);
+    println!("{:#?}", r.characters.content[0]);
     
 }
 
