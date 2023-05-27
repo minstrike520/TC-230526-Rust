@@ -254,8 +254,8 @@ pub mod game {
                 assert!(!self.is_started);
                 self.characters.append(char);
             }
-            pub fn char_create () {
-
+            pub fn char_default ()->Character {
+                Character::default()
             }
             pub fn runtime_start (&mut self) {
                 assert!(!self.characters.content.is_empty());
@@ -287,7 +287,6 @@ pub mod game {
                 //this_turn.execute();
             }
         }
-
     }
 }
 
@@ -300,9 +299,11 @@ fn test_1 () {
     println!("{:?}", a);
 }
 fn test_2 () {
-    use crate::game::flow;
-    let r = flow::Runtime::init();
-    
+    use crate::game::flow::Runtime;
+    let mut r: Runtime = Runtime::init();
+    r.char_append(Runtime::char_default());
+    r.runtime_start();
+    println!("{:?}", r);
     
 }
 
