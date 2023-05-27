@@ -166,13 +166,36 @@ pub mod game {
                 self
             }
         }
+        pub struct CharacterManager {
+            pub content: Vec<Character>,
+        }
+        impl Default for CharacterManager {
+            fn default() -> Self {
+                CharacterManager { content: Vec::default() }
+            }
+        }
+        impl CharacterManager {
+            pub fn new() -> CharacterManager{
+                CharacterManager{
+                    content: Vec::new(),
+                }
+            }
+            pub fn append(&mut self, char: Character) {
+                self.content.push(char);                
+            }
+            pub fn action_orders_get_next(&mut self)-> i32 {
+                0
+                //TODO: impl get_next()
+            }
+        }
+
     }
 
     pub mod flow {
         use crate::game;
         use std::mem;
         use game::character::Character;
-
+        use crate::game::character::CharacterManager;
         use super::positioning::Map;
         pub struct TurnCounter {
             pub count: i32,
@@ -202,31 +225,6 @@ pub mod game {
                 self.value -= owner_spd;
             }
         }
-        
-        pub struct CharacterManager {
-            pub content: Vec<Character>,
-        }
-        impl Default for CharacterManager {
-            fn default() -> Self {
-                CharacterManager { content: Vec::default() }
-            }
-        }
-        impl CharacterManager {
-            fn new() -> CharacterManager{
-                CharacterManager{
-                    content: Vec::new(),
-                }
-            }
-            fn append(&mut self, char: Character) {
-                self.content.push(char);                
-            }
-            fn action_orders_get_next(&mut self)-> i32 {
-                0
-                //TODO: impl get_next()
-            }
-        }
-
-
         struct TurnUnit {
             now_index: i32,
             characters: CharacterManager,
