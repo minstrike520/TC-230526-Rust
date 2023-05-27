@@ -132,7 +132,7 @@ pub mod game {
             }
         }
 
-        pub struct Character<'a> {
+        pub struct Character {
             pub id: String,
             pub effects: game::effects::EffectManager,
             pub sprite: Sprite,
@@ -140,9 +140,9 @@ pub mod game {
             pub skills: game::skills::SkillManager,
             pub hp: Health,
             pub mp: Mana,
-            pub action_value: ActionValue<'a>,
+            pub action_value: ActionValue,
         }
-        impl<'a> Default for Character<'a> {
+        impl Default for Character {
             fn default() -> Self {
                 Character { 
                     id: String::default(), 
@@ -174,35 +174,38 @@ pub mod game {
                 self.count += 1;
             }
         }
-        pub struct ActionValue<'a> {
+        pub struct ActionValue {
             pub value: i32,
-            owner: &'a Character<'a>
         }
-        impl<'a> ActionValue<'a> {
-            pub fn new(owner: &'a Character)-> Self {
-                Self { value: 1000, owner }
+        impl Default for ActionValue {
+            fn default() -> Self {
+                Self { value: 1000 }
             }
-            pub fn proceed (&mut self) {
-                let speed: i32 = self.owner.inborn.spd;
-                self.value -= speed;
+        }
+        impl ActionValue {
+            pub fn new()-> Self {
+                Self::default()
+            }
+            pub fn proceed (&mut self, owner_spd: &i32) {
+                self.value -= owner_spd;
             }
         }
         
-        pub struct CharacterManager<'a> {
-            content: Vec<Character<'a>>,
+        pub struct CharacterManager {
+            content: Vec<Character>,
         }
-        impl<'a> Default for CharacterManager<'a> {
+        impl Default for CharacterManager {
             fn default() -> Self {
                 CharacterManager { content: Vec::default() }
             }
         }
-        impl<'a> CharacterManager<'a> {
-            fn new() -> CharacterManager<'a>{
+        impl CharacterManager {
+            fn new() -> CharacterManager{
                 CharacterManager{
                     content: Vec::new(),
                 }
             }
-            fn append(&mut self, char: Character<'a>) {
+            fn append(&mut self, char: Character) {
                 self.content.push(char);                
             }
             fn action_orders_get_next(&mut self)-> i32 {
@@ -212,34 +215,34 @@ pub mod game {
         }
 
 
-        struct TurnUnit<'a> {
+        struct TurnUnit {
             now_index: i32,
-            characters: CharacterManager<'a>,
+            characters: CharacterManager,
             map: Map,
         }
-        impl<'a> TurnUnit<'a> {
+        impl TurnUnit {
             fn new(
                 now_index: i32,
-                characters: CharacterManager<'a>,
+                characters: CharacterManager,
                 map: Map
-            ) -> TurnUnit<'a> {
+            ) -> TurnUnit {
                 TurnUnit { now_index, characters, map }
             }
             fn execute(&mut self) {
                 
             }
-            fn give_back(&mut self, runtime: &mut Runtime<'a> ) {
+            fn give_back(&mut self, runtime: &mut Runtime ) {
                 mem::swap(&mut self.characters,&mut runtime.characters);
             }
         }
-        pub struct Runtime<'a> {
+        pub struct Runtime {
             is_started: bool,
             pub turn_counter: TurnCounter,
-            pub characters: CharacterManager<'a>,
+            pub characters: CharacterManager,
             pub map: Map,
         }
-        impl<'a> Runtime<'a> {
-            pub fn init () -> Runtime<'a> {
+        impl Runtime {
+            pub fn init () -> Runtime {
                 Runtime { 
                     is_started: false, 
                     turn_counter: TurnCounter::new(), 
@@ -247,7 +250,7 @@ pub mod game {
                     map: Map(),
                 }
             }
-            pub fn char_append (&mut self, char: Character<'a>) {
+            pub fn char_append (&mut self, char: Character) {
                 assert!(!self.is_started);
                 self.characters.append(char);
             }
