@@ -160,6 +160,12 @@ pub mod game {
                     action_value: ActionValue::default() }
             }
         }
+        impl Character {
+            pub fn set_id (mut self, id: String)-> Self {
+                self.id = id;
+                self
+            }
+        }
     }
 
     pub mod flow {
@@ -312,7 +318,17 @@ fn test_2 () {
     println!("{:#?}", r.characters.content[0]);
     
 }
+fn test_3 () {
+    use crate::game::flow::Runtime;
+    let mut r: Runtime = Runtime::init();
+    r.char_append(Runtime::char_default().set_id(String::from("n1")));
+    r.char_append(Runtime::char_default().set_id(String::from("n2")));
+
+    r.runtime_start();
+    println!("{:#?}", r.characters.content[0]);
+    println!("{:#?}", r.characters.content[1]);
+}
 
 fn main() {
-    test_2();
+    test_3();
 }
