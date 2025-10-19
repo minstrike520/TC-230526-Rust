@@ -10,8 +10,8 @@ pub mod game {
 
         pub mod types {
             use crate::game;
-            use game::character::{Character};
-            use game::positioning::{Point};
+            use game::character::Character;
+            use game::positioning::Point;
             pub trait OnlyCaster {
                 fn cast (_caster: &mut Character){}
             }
@@ -214,8 +214,9 @@ pub mod game {
             ) -> TurnUnit {
                 TurnUnit { now_index, characters, map }
             }
-            pub fn execute(&mut self) {
-                
+            pub fn execute(mut self)->Self {
+                ();
+                self
             }
             pub fn give_back(&mut self, runtime: &mut Runtime ) {
                 mem::swap(&mut self.characters,&mut runtime.characters);
@@ -295,15 +296,11 @@ pub mod game {
             }
             pub fn turn_execute(&mut self) {
                 assert!(self.is_started);
-                let characters = mem::take(&mut self.characters);
-
-                let map = mem::take(&mut self.map);
-
-                let this_turn: TurnUnit = TurnUnit::new(
+                TurnUnit::new(
                     self.characters.action_orders_get_next(),
-                    characters,
-                    map
-                );
+                    mem::take(&mut self.characters),
+                    mem::take(&mut self.map)
+                ).execute().give_back(self);
 
                 /* 
                 let this_turn: TurnUnit = TurnUnit::new(
@@ -342,6 +339,10 @@ fn test_3 () {
     r.runtime_start();
     println!("{:#?}", r.characters.content[0]);
     println!("{:#?}", r.characters.content[1]);
+}
+fn turn_test_1 () {
+    use crate::game::turn::TurnUnit;
+    //let mut turn1 = TurnUnit::new();
 }
 
 fn main() {
